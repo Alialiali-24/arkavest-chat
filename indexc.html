@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arkavest Chat</title>
+<style>
+:root{color-scheme:dark;--bg:#090917;--panel:#15152a;--line:#30304d;--accent:#9968ff;--text:#f7f5ff;--muted:#a9a5c5}*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at 20% 5%,#302056 0,transparent 38%),var(--bg);color:var(--text);min-height:100vh;display:grid;place-items:center;padding:18px}.card{width:min(100%,850px);background:#151529e8;border:1px solid #3e315d;border-radius:24px;box-shadow:0 20px 70px #0008;overflow:hidden}.login{max-width:430px;padding:35px;margin:auto}.brand{font-size:29px;font-weight:800;text-align:center;margin:0 0 8px}.subtitle{color:var(--muted);text-align:center;font-size:13px;margin:0 0 28px}.field{display:block;margin:16px 0 7px;font-size:13px;color:#d9d3f0}input,select,button{font:inherit}input,select{width:100%;padding:13px;border:1px solid #494060;border-radius:12px;background:#0e0e20;color:white;outline:none}input:focus,select:focus{border-color:var(--accent)}button{cursor:pointer;border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(120deg,#7848e8,#a15df1);color:white;font-weight:bold}button:hover{filter:brightness(1.13)}button.secondary{background:#292743}.full{width:100%;margin-top:20px}.note{font-size:12px;line-height:1.9;color:var(--muted)}.error{color:#ff9eaf;font-size:13px;min-height:20px}.chat{height:min(86vh,760px);display:flex;flex-direction:column}.top{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:10px}.top strong{font-size:19px}.top small{display:block;color:var(--muted);margin-top:5px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{font-size:12px;padding:10px}.messages{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:radial-gradient(circle at bottom left,#211839,transparent 45%)}.bubble{max-width:80%;align-self:flex-start;background:#292844;border:1px solid #494365;border-radius:17px 17px 5px 17px;padding:11px 15px;overflow-wrap:anywhere;line-height:1.8}.bubble.mine{align-self:flex-end;background:linear-gradient(130deg,#6935c4,#8352e0);border-color:#9c77ed;border-radius:17px 17px 17px 5px}.meta{font-size:10px;color:#ddd4f7;opacity:.85;margin-top:5px}.empty{text-align:center;color:var(--muted);margin:auto;line-height:2}.composer{padding:15px;display:flex;gap:10px;border-top:1px solid var(--line)}.composer input{flex:1;min-width:0}.composer button{min-width:75px}.hide{display:none!important}.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:20px}.modal .card{max-width:410px;padding:25px}.modal h2{margin-top:0;font-size:20px}.modal .actions{margin-top:18px}.modal .actions button{flex:1}@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.chat{height:90vh}.bubble{max-width:92%}.login{padding:25px}}
+</style>
+</head>
+<body>
+<section id="login" class="card login">
+<h1 class="brand">✦ Arkavest Chat</h1><p class="subtitle">فضای گفت‌وگوی دو نفره شما 💜</p>
+<label class="field" for="username">نام کاربری</label><select id="username"><option value="Ark1">Ark1</option><option value="Ark 2">Ark 2</option></select>
+<label class="field" for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز عبور را وارد کنید">
+<button class="full" id="loginBtn">ورود به چت ←</button><p class="error" id="loginError" role="alert"></p>
+<p class="note">نسخه آزمایشی: رمز اولیه هر دو حساب 12345678 است. ورود و پیام‌ها فقط در همین مرورگر ذخیره می‌شوند؛ این نسخه برای اطلاعات خصوصی مناسب نیست.</p>
+</section>
+<section id="chat" class="card chat hide">
+<header class="top"><div><strong>✦ Arkavest Chat</strong><small id="who"></small></div><div class="actions"><button class="secondary" id="changeBtn">تغییر رمز</button><button class="secondary" id="logoutBtn">خروج</button></div></header>
+<main id="messages" class="messages" aria-live="polite"></main>
+<form id="messageForm" class="composer"><input id="messageInput" maxlength="2000" placeholder="پیامت رو بنویس..." autocomplete="off" required><button>ارسال ➤</button></form>
+</section>
+<div id="passwordModal" class="modal hide"><div class="card"><h2>تغییر رمز عبور</h2><label class="field" for="oldPass">رمز فعلی</label><input type="password" id="oldPass"><label class="field" for="newPass">رمز جدید (حداقل ۸ کاراکتر)</label><input type="password" id="newPass"><p id="changeError" class="error" role="alert"></p><div class="actions"><button id="savePass">ذخیره رمز</button><button class="secondary" id="cancelPass">انصراف</button></div></div></div>
+<script>
+'use strict';
+// Demo only: localStorage is not secure authentication or shared message storage.
+const USERS=['Ark1','Ark 2'], PREFIX='arkavest-demo-v1-';
+const $=id=>document.getElementById(id);
+let activeUser=null;
+function passKey(user){return PREFIX+'password-'+user}
+function getPassword(user){return localStorage.getItem(passKey(user))??'12345678'}
+function getMessages(){try{const data=JSON.parse(localStorage.getItem(PREFIX+'messages')||'[]');return Array.isArray(data)?data:[]}catch{return []}}
+function showChat(){ $('login').classList.add('hide');$('chat').classList.remove('hide');$('who').textContent='ورود با حساب '+activeUser+' • نسخه آزمایشی محلی';render();$('messageInput').focus() }
+function render(){const root=$('messages');root.replaceChildren();const messages=getMessages();if(!messages.length){const empty=document.createElement('p');empty.className='empty';empty.textContent='هنوز پیامی نیست ✨\nاولین پیام رو بفرست!';root.append(empty)}for(const msg of messages){if(!USERS.includes(msg.user)||typeof msg.text!=='string')continue;const box=document.createElement('div');box.className='bubble'+(msg.user===activeUser?' mine':'');const body=document.createElement('div');body.textContent=msg.text;const meta=document.createElement('div');meta.className='meta';const time=new Date(msg.at);meta.textContent=msg.user+' • '+(Number.isNaN(time.getTime())?'':time.toLocaleString('fa-IR'));box.append(body,meta);root.append(box)}root.scrollTop=root.scrollHeight}
+$('loginBtn').onclick=()=>{const user=$('username').value;if(!USERS.includes(user))return;if($('password').value!==getPassword(user)){$('loginError').textContent='نام کاربری یا رمز عبور اشتباه است.';return}activeUser=user;sessionStorage.setItem(PREFIX+'session',user);$('password').value='';$('loginError').textContent='';showChat()};
+$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});
+$('messageForm').onsubmit=e=>{e.preventDefault();if(!activeUser)return;const input=$('messageInput'),text=input.value.trim();if(!text)return;const messages=getMessages();messages.push({user:activeUser,text,at:new Date().toISOString()});try{localStorage.setItem(PREFIX+'messages',JSON.stringify(messages))}catch{alert('فضای ذخیره‌سازی مرورگر پر شده است.')}input.value='';render();input.focus()};
+$('logoutBtn').onclick=()=>{activeUser=null;sessionStorage.removeItem(PREFIX+'session');$('chat').classList.add('hide');$('login').classList.remove('hide')};
+$('changeBtn').onclick=()=>{$('oldPass').value='';$('newPass').value='';$('changeError').textContent='';$('passwordModal').classList.remove('hide')};
+$('cancelPass').onclick=()=>$('passwordModal').classList.add('hide');
+$('savePass').onclick=()=>{if(!activeUser)return;if($('oldPass').value!==getPassword(activeUser)){$('changeError').textContent='رمز فعلی اشتباه است.';return}if($('newPass').value.length<8){$('changeError').textContent='رمز جدید باید حداقل ۸ کاراکتر باشد.';return}localStorage.setItem(passKey(activeUser),$('newPass').value);$('passwordModal').classList.add('hide');alert('رمز این حساب در همین مرورگر تغییر کرد.')};
+window.addEventListener('storage',e=>{if(e.key===PREFIX+'messages'&&activeUser)render()});
+const session=sessionStorage.getItem(PREFIX+'session');if(USERS.includes(session)){activeUser=session;showChat()}
+</script>
+</body></html>
