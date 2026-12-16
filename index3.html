@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101019">
+  <meta name="color-scheme" content="dark">
+  <title>Arkavest Chat</title>
+  <style>
+    :root{--bg:#101019;--surface:#171723;--surface2:#1e1e2d;--border:#ffffff12;--text:#f5f2ff;--muted:#a6a4b7;--purple:#a58bfa;--bright:#c4b0ff;--green:#65d8ad;--red:#ff9aa9;--radius:24px;font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--text);color-scheme:dark}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;width:100%}body{background:var(--bg);font-size:14px;line-height:1.65}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--purple);outline-offset:3px}button{border:0}button:hover:not(:disabled){filter:brightness(1.12)}[hidden]{display:none!important}h1,h2,p{margin:0}button,input,select,textarea{-webkit-tap-highlight-color:transparent}button{transition:filter .18s,background .18s}.brand{display:flex;align-items:center;gap:10px;direction:ltr;white-space:nowrap;font-family:Arial,sans-serif;font-size:19px;font-weight:800;letter-spacing:-.6px}.mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#d5c0ff,#7658ed);display:grid;place-items:center;flex:none;box-shadow:0 6px 22px #8a64ff35;color:#21143c;font-size:25px;font-weight:900}.brand span:last-child{color:var(--bright)}
+    .login-screen{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:26px;background:radial-gradient(ellipse at 15% 10%,#31254e70,transparent 45%),#101019}.login-card{width:min(880px,100%);display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid #ffffff1b;border-radius:30px;background:var(--surface);box-shadow:0 28px 100px #0005}.login-content{padding:46px 44px;display:flex;flex-direction:column;justify-content:center;min-width:0}.login-content .brand{justify-content:flex-end;margin-bottom:35px}.login-content h1{font-size:27px;letter-spacing:-1px;margin-bottom:6px}.sub{color:var(--muted);font-size:13px}.login-content form{margin-top:28px}.field{display:block;font-size:12px;color:#d7d3e6;margin:16px 0 7px}.input,select{display:block;width:100%;border:1px solid #ffffff18;background:#11111a;border-radius:12px;padding:12px 14px;min-height:48px;outline:none}.input:focus,select:focus{border-color:var(--purple)}.password-field{position:relative}.password-field input{padding-left:61px}.password-field button{position:absolute;left:8px;top:8px;height:32px;padding:0 8px;border-radius:8px;background:transparent;color:var(--muted);font-size:11px}.check{display:flex;align-items:center;gap:9px;color:#c4bfd6;margin:16px 0;font-size:12px;cursor:pointer}.check input{accent-color:#a58bfa;width:16px;height:16px}.primary{background:linear-gradient(115deg,#a88afa,#8463eb);color:#140c26;font-weight:bold;border-radius:13px;padding:13px 18px;min-height:46px;box-shadow:0 7px 24px #8a64ff25}.primary.full{width:100%;margin-top:3px}.feedback{font-size:12px;color:var(--red);min-height:23px;margin:10px 0 0;overflow-wrap:anywhere}.secure-note{color:var(--muted);font-size:11px;display:flex;align-items:center;gap:8px;margin-top:18px}
+    .login-art{min-height:540px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 48% 45%,#7854cb90 0,#3d295c 36%,#211931 68%,#181522 100%);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:42px 28px;color:#eee8ff;isolation:isolate}.login-art:before,.login-art:after{content:"";position:absolute;border:1px solid #c7b2ff22;border-radius:50%;width:390px;height:390px;top:50%;left:50%;transform:translate(-50%,-50%);z-index:-1}.login-art:after{width:300px;height:300px}.art-people{direction:ltr;display:flex;align-items:center;justify-content:center;gap:13px;position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);width:95%}.art-avatar{width:100px;height:100px;border:1px solid #fff3;border-radius:32px;display:grid;place-items:center;flex:none;box-shadow:0 15px 36px #140f2d55;font:800 37px/1 Arial,sans-serif;background:linear-gradient(145deg,#c3a8ff,#8e68ee);color:#2f1a5e;transform:rotate(-9deg)}.art-avatar.alt{background:linear-gradient(145deg,#f3bce7,#a879e2);color:#552453;transform:rotate(9deg)}.art-link{width:55px;border-top:2px dashed #e4d5ff99}.art-message{position:absolute;right:16%;top:61%;transform:rotate(-4deg);border:1px solid #fff3;border-radius:17px 17px 4px 17px;background:#362b4fe8;padding:14px 23px;box-shadow:0 10px 25px #0003;font-size:20px;color:#d8c7ff;letter-spacing:3px}.art-message.two{right:auto;left:17%;top:21%;transform:rotate(4deg);border-radius:17px 17px 17px 4px;background:#ab87fa;color:#2b1748}.art-caption{text-align:center;margin-top:auto;max-width:260px}.art-caption strong{font-size:19px}.art-caption p{color:#c7b9e7;font-size:12px;margin-top:6px;line-height:1.9}
+    .app{height:100vh;height:100dvh;display:grid;grid-template-columns:275px 1fr;padding:15px;gap:0;background:radial-gradient(ellipse at 100% 0,#221b38,transparent 50%),#101019}.sidebar{display:flex;flex-direction:column;background:#161621;border:1px solid var(--border);border-left:0;border-radius:0 24px 24px 0;padding:24px 16px 16px;min-width:0}.sidebar .brand{justify-content:center;margin:0 0 37px}.sidebar-label{font-size:11px;color:var(--muted);margin:0 11px 8px}.conversation{background:#282239;border:1px solid #a58bfa31;border-radius:15px;display:flex;align-items:center;gap:11px;padding:12px;min-width:0}.avatar{width:45px;height:45px;flex:none;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#c4aaff,#9069e8);color:#29184e;font:800 18px/1 Arial,sans-serif;position:relative;direction:ltr}.avatar.pink{background:linear-gradient(135deg,#f0bce5,#ad78e4);color:#582855}.avatar.small{width:36px;height:36px;font-size:13px;border-radius:12px}.conversation-name{font-weight:bold;direction:ltr;text-align:right;font-size:15px}.conversation-status{font-size:11px;color:var(--muted);margin-top:2px}.sidebar-bottom{margin-top:auto;border-top:1px solid var(--border);padding-top:16px}.identity{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:0 4px}.identity .name{direction:ltr;text-align:right;font-weight:bold}.identity small{color:var(--muted);font-size:11px}.side-btn{display:flex;align-items:center;justify-content:flex-start;background:transparent;color:#d5d0e3;border-radius:10px;padding:10px 12px;width:100%;text-align:right;gap:9px;font-size:12px}.side-btn:hover{background:var(--surface2)}.logout{color:#ffb5bf}.chat{display:flex;flex-direction:column;min-width:0;min-height:0;border:1px solid var(--border);border-radius:24px 0 0 24px;overflow:hidden;background:#101019;position:relative}.chat-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;border-bottom:1px solid var(--border);background:#191925;padding:17px 25px}.peer{display:flex;align-items:center;gap:11px;min-width:0}.peer h2{font:700 18px Arial,sans-serif;direction:ltr;text-align:right}.status{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;min-height:18px}.dot{width:7px;height:7px;border-radius:50%;background:#777486;display:inline-block;flex:none}.status.online{color:var(--green)}.status.online .dot,.connection.live .dot{background:var(--green);box-shadow:0 0 9px #65d8ad50}.connection{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;text-align:left;white-space:nowrap}.connection.live{color:var(--green)}.header-actions{display:flex;align-items:center;gap:8px}.icon-btn{background:#252533;color:#d3cce5;border-radius:10px;min-width:38px;min-height:37px;padding:6px 10px;font-size:11px}.mobile-actions{display:none;gap:5px}
+    .history{flex:1;min-height:0;overflow-y:auto;padding:20px clamp(14px,4vw,56px) 22px;scrollbar-width:thin;scrollbar-color:#403752 transparent;background:radial-gradient(ellipse at 15% 90%,#261d3c80,transparent 55%),radial-gradient(ellipse at 90% 0,#24203650,transparent 55%);overscroll-behavior:contain}.older{display:block;margin:0 auto 18px;border:1px solid var(--border);background:#1d1c29;color:#cbc0ee;border-radius:20px;padding:6px 18px;font-size:11px}.date-divider{display:flex;align-items:center;gap:12px;justify-content:center;color:#aaa4bd;font-size:11px;margin:12px 0 18px}.date-divider:before,.date-divider:after{content:"";height:1px;background:#ffffff0b;max-width:82px;flex:1}.message-row{display:flex;align-items:flex-end;gap:8px;margin:8px 0;min-width:0}.message-row.mine{justify-content:flex-start}.message-row.theirs{justify-content:flex-end;flex-direction:row-reverse}.mini-avatar{width:27px;height:27px;flex:none;border-radius:9px;display:grid;place-items:center;background:#3c294e;color:#e6bdfb;font:700 10px Arial,sans-serif;direction:ltr}.bubble{position:relative;max-width:min(75%,660px);min-width:100px;padding:10px 14px 7px;overflow-wrap:anywhere;white-space:pre-wrap;border-radius:17px 17px 17px 4px;background:#252435;border:1px solid #ffffff0d;color:#f6f4ff}.mine .bubble{background:linear-gradient(125deg,#8867df,#6d4dc3);border-color:#a88cfa38;border-radius:17px 17px 4px 17px}.bodytext{text-align:start;font-size:14px;line-height:1.85}.message-meta{font-size:10px;display:flex;align-items:center;justify-content:flex-end;gap:7px;color:#c9c3da;white-space:normal;margin-top:4px;direction:ltr}.mine .message-meta{color:#e2d9fc}.ticks{font-size:13px;font-weight:bold;letter-spacing:-3px;line-height:1;padding-right:3px}.ticks.read{color:#aaf8e2}.delete{min-width:25px;min-height:28px;display:grid;place-items:center;border-radius:7px;background:transparent;color:#afa4c6;font-size:18px;opacity:.45;flex:none}.message-row:hover .delete,.delete:focus-visible{opacity:1}.delete:hover{background:#34243f;color:#ffb5bf}
+    .empty{height:100%;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--muted);gap:7px}.empty .mark{margin-bottom:8px;width:60px;height:60px;font-size:35px;border-radius:20px;box-shadow:0 10px 50px #8a64ff20}.empty strong{font-size:18px;color:#e7e2f4}.empty p{font-size:12px}.typing{min-height:22px;padding:0 24px;display:flex;align-items:center;gap:8px;color:#c9b6ff;font-size:11px;background:#161621}.typing-dots{display:flex;gap:3px;align-items:center}.typing-dots i{width:4px;height:4px;border-radius:50%;background:#bfa6ff;animation:pulse 1s infinite alternate}.typing-dots i:nth-child(2){animation-delay:.2s}.typing-dots i:nth-child(3){animation-delay:.4s}@keyframes pulse{from{opacity:.3;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
+    .composer-wrap{flex:none;background:#161621;border-top:1px solid var(--border);padding:10px 22px max(12px,env(safe-area-inset-bottom))}.composer{display:flex;align-items:flex-end;border:1px solid #ffffff19;border-radius:17px;background:#20202d;gap:7px;padding:7px}.composer:focus-within{border-color:#a58bfa7a}.composer textarea{min-width:0;width:100%;resize:none;max-height:120px;min-height:40px;background:none;border:0;padding:9px 10px;outline:none;line-height:1.6;font-size:14px;overflow-y:auto}.composer textarea:focus-visible{outline:none}.composer textarea::placeholder{color:#a39db6}.send{flex:none;min-width:79px;height:41px;border-radius:12px;background:linear-gradient(135deg,#b69aff,#8868ea);color:#21123f;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:7px}.hint{display:flex;justify-content:space-between;color:#89859d;font-size:10px;padding:7px 3px 0;gap:8px}.jump{position:absolute;bottom:114px;left:22px;z-index:2;background:#352751;color:#e7dcff;border:1px solid #a58bfa40;border-radius:20px;padding:7px 14px;box-shadow:0 4px 20px #0005}
+    dialog{width:min(430px,calc(100% - 30px));border-radius:22px;border:1px solid #ffffff24;background:#1c1b28;padding:25px;box-shadow:0 15px 75px #0009;color:var(--text)}dialog::backdrop{background:#08070dc9;backdrop-filter:blur(4px)}dialog h2{font-size:20px;margin-bottom:6px}.dialog-actions{display:flex;gap:8px;margin-top:15px}.dialog-actions button{flex:1}.secondary{border:1px solid #ffffff17;background:#2d2b3d;color:#ded6f5;border-radius:12px;padding:12px 15px}.toast{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:10;background:#30263e;border:1px solid #a58bfa50;padding:12px 18px;max-width:90vw;border-radius:12px;font-size:12px;box-shadow:0 8px 30px #0006;color:#f4eaff;text-align:center}
+    @media(max-width:760px){.app{grid-template-columns:1fr;padding:0}.sidebar{display:none}.chat{border-radius:0;border:0}.chat-header{padding:13px 12px}.mobile-actions{display:flex}.connection{font-size:0}.connection .dot{width:8px;height:8px}.header-actions{gap:6px}.history{padding:12px 12px 18px}.bubble{max-width:83%;padding:9px 12px 6px}.composer-wrap{padding:8px 10px max(10px,env(safe-area-inset-bottom))}.hint span:first-child{display:none}.hint{justify-content:flex-end}.send{min-width:62px}.login-card{grid-template-columns:1fr;max-width:440px}.login-content{padding:30px 25px}.login-art{display:none}.login-content .brand{margin-bottom:27px}.delete{opacity:.75}.jump{bottom:98px;left:12px}}
+    @media(max-width:360px){.chat-header{padding:10px 9px}.peer{gap:6px}.avatar{width:39px;height:39px}.header-actions{gap:3px}.icon-btn{padding:5px 6px;min-width:30px}.peer h2{font-size:16px}.message-row{gap:4px}.bubble{max-width:81%}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main id="loginView" class="login-screen">
+    <section class="login-card">
+      <div class="login-content">
+        <div class="brand"><span class="mark" aria-hidden="true">A</span><span>Arkavest <span>Chat</span></span></div>
+        <h1>به چت خودت خوش اومدی</h1>
+        <p class="sub">یکی از دو حساب اختصاصی رو انتخاب کن.</p>
+        <form id="loginForm">
+          <label class="field" for="username">نام کاربری</label>
+          <select id="username" dir="ltr" autocomplete="username"><option value="Ark1">Ark1</option><option value="Ark 2">Ark 2</option></select>
+          <label class="field" for="loginPassword">رمز عبور</label>
+          <div class="password-field"><input class="input" id="loginPassword" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••" required><button type="button" id="togglePassword" aria-label="نمایش رمز عبور">نمایش</button></div>
+          <label class="check"><input type="checkbox" id="changeOnLogin">تغییر رمز بعد از ورود</label>
+          <button class="primary full" id="loginButton" type="submit">ورود به چت ←</button>
+          <p id="loginError" class="feedback" role="alert"></p>
+        </form>
+        <p class="secure-note"><span aria-hidden="true">🔒</span> ورود و دسترسی به پیام‌ها با حساب Supabase</p>
+      </div>
+      <div class="login-art" aria-hidden="true">
+        <div class="art-message two">•••</div><div class="art-people"><div class="art-avatar">A1</div><div class="art-link"></div><div class="art-avatar alt">A2</div></div><div class="art-message">✓ ✓</div>
+        <div class="art-caption"><strong>فقط شما دو نفر</strong><p>یک فضای مشترک برای حرف‌هایی که می‌خواید با هم داشته باشید.</p></div>
+      </div>
+    </section>
+  </main>
+  <main id="chatView" class="app" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="mark" aria-hidden="true">A</span><span>Arkavest <span>Chat</span></span></div>
+      <div class="sidebar-label">گفت‌وگوها</div>
+      <div class="conversation"><div class="avatar peerAvatar"></div><div><div class="conversation-name peerName"></div><div class="conversation-status" id="sideStatus">در حال اتصال...</div></div></div>
+      <div class="sidebar-bottom">
+        <div class="identity"><div class="avatar small" id="myAvatar"></div><div><div class="name" id="myName"></div><small>حساب من</small></div></div>
+        <button class="side-btn changePassword" type="button">⚙ &nbsp; تغییر رمز عبور</button>
+        <button class="side-btn logout logoutButton" type="button">↪ &nbsp; خروج از حساب</button>
+      </div>
+    </aside>
+    <section class="chat" aria-label="گفت‌وگو">
+      <header class="chat-header">
+        <div class="peer"><div class="avatar peerAvatar"></div><div><h2 class="peerName"></h2><div class="status" id="peerStatus"><i class="dot"></i><span>در حال اتصال...</span></div></div></div>
+        <div class="header-actions"><div class="connection" id="connection" title="وضعیت اتصال"><i class="dot"></i><span>در حال اتصال</span></div><div class="mobile-actions"><button class="icon-btn changePassword" type="button" aria-label="تغییر رمز عبور">رمز</button><button class="icon-btn logoutButton" type="button">خروج</button></div></div>
+      </header>
+      <div class="history" id="history" tabindex="0" aria-label="تاریخچه پیام‌ها" role="log" aria-live="polite">
+        <button type="button" class="older" id="olderButton" hidden>نمایش پیام‌های قدیمی‌تر</button>
+        <div class="empty" id="empty"><div class="mark" aria-hidden="true">A</div><strong id="emptyTitle">در حال دریافت تاریخچه...</strong><p id="emptyText"></p></div>
+        <div id="messageList"></div>
+      </div>
+      <button id="jumpButton" type="button" class="jump" hidden>↓ آخرین پیام‌ها</button>
+      <div class="typing" id="typing" hidden><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="typingText"></span></div>
+      <div class="composer-wrap">
+        <form class="composer" id="sendForm"><textarea id="messageInput" dir="auto" rows="1" maxlength="5000" placeholder="پیامت رو بنویس..." aria-label="متن پیام" required></textarea><button id="sendButton" type="submit" class="send" disabled>ارسال <span aria-hidden="true">↖</span></button></form>
+        <div class="hint"><span>Enter ارسال · Shift+Enter خط جدید</span><span id="count">۰ / ۵۰۰۰</span></div>
+      </div>
+    </section>
+  </main>
+  <dialog id="passwordDialog">
+    <h2>تغییر رمز عبور</h2><p class="sub">رمز جدید برای ورود از تمام دستگاه‌ها استفاده می‌شود.</p>
+    <form id="changeForm">
+      <label class="field" for="oldPassword">رمز فعلی</label><input class="input" id="oldPassword" type="password" dir="ltr" autocomplete="current-password" required>
+      <label class="field" for="newPassword">رمز جدید (حداقل ۱۲ کاراکتر)</label><input class="input" id="newPassword" minlength="12" type="password" dir="ltr" autocomplete="new-password" required>
+      <label class="field" for="confirmPassword">تکرار رمز جدید</label><input class="input" id="confirmPassword" minlength="12" type="password" dir="ltr" autocomplete="new-password" required>
+      <p id="changeError" class="feedback" role="alert"></p>
+      <div class="dialog-actions"><button id="savePassword" type="submit" class="primary">ذخیره رمز</button><button class="secondary" id="cancelPassword" type="button">انصراف</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    'use strict';
+    const PROJECT_URL = 'https://myijvdnwyxxsxfedgkfv.supabase.co';
+    const PUBLISHABLE_KEY = 'sb_publishable_sycyWNLFK999vqEUm99Ybg_5SnAMtn8';
+    const ACCOUNTS = Object.freeze({'Ark1':'ark1@example.com','Ark 2':'ark2@example.com'});
+    const $ = (id)=>document.getElementById(id);
+    const numberFormat = new Intl.NumberFormat('fa-IR',{useGrouping:false});
+    const dateFormat = new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'});
+    const timeFormat = new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit'});
+    let db, state=null, toastTimer=null, authBusy=false;
+    const errText=(e)=>{
+      const msg=String(e?.message||'');
+      if(/invalid login credentials/i.test(msg)) return 'نام کاربری یا رمز عبور اشتباه است.';
+      if(/email not confirmed/i.test(msg)) return 'حساب در Supabase تأیید نشده است.';
+      if(/rate limit|too many requests/i.test(msg)) return 'تعداد تلاش‌ها زیاد است؛ کمی صبر کن.';
+      if(/fetch|network|failed to load|timeout/i.test(msg)) return 'اتصال به Supabase برقرار نشد. اینترنت رو بررسی کن.';
+      if(/permission|row.level security|policy/i.test(msg)) return 'دسترسی مجاز نیست؛ تنظیمات SQL و RLS را بررسی کن.';
+      if(/password/i.test(msg)) return 'تغییر رمز انجام نشد. رمز قوی‌تری انتخاب کن و دوباره امتحان کن.';
+      return 'عملیات انجام نشد. دوباره تلاش کن یا تنظیمات Supabase رو بررسی کن.';
+    };
+    const toast=(message)=>{clearTimeout(toastTimer);$('toast').textContent=message;$('toast').hidden=false;toastTimer=setTimeout(()=>{$('toast').hidden=true},4500)};
+    function avatar(el, name){el.textContent=name==='Ark1'?'A1':'A2';el.classList.toggle('pink',name==='Ark 2')}
+    function setPeerStatus(s){
+      if(state!==s)return;
+      let t=s.live?(s.peerOnline?'آنلاین':'آفلاین'):'وضعیت آنلاین نامشخص';
+      $('peerStatus').classList.toggle('online',s.live&&s.peerOnline);
+      $('peerStatus').querySelector('span').textContent=t;
+      $('sideStatus').textContent=t;
+      $('typing').hidden=!(s.live&&s.peerTyping);
+      $('typingText').textContent=s.peer.username+' در حال نوشتن...';
+    }
+    function setConnection(s){
+      if(state!==s)return;
+      const online=navigator.onLine!==false;
+      const txt=!online?'بدون اینترنت':s.live&&s.synced?'اتصال زنده':s.synced?'همگام‌سازی دوره‌ای':'در حال اتصال';
+      $('connection').classList.toggle('live',s.live&&s.synced&&online);
+      $('connection').title=txt;
+      $('connection').querySelector('span').textContent=txt;
+      $('sendButton').disabled=!(online&&s.synced&&$('messageInput').value.trim())||s.sending;
+      setPeerStatus(s);
+    }
+    function clearState(){
+      const s=state;state=null;
+      if(s){clearInterval(s.poll);clearTimeout(s.refreshTimer);clearTimeout(s.readTimer);clearTimeout(s.typingTimer);clearTimeout(s.peerTypingTimer);if(s.channel)db.removeChannel(s.channel).catch(()=>{});}
+      if($('passwordDialog').open)$('passwordDialog').close();
+      $('chatView').hidden=true;$('loginView').hidden=false;$('messageList').replaceChildren();$('messageInput').value='';$('messageInput').style.height='';$('count').textContent='۰ / ۵۰۰۰';$('typing').hidden=true;$('olderButton').hidden=true;$('jumpButton').hidden=true;
+    }
+    function setBusy(b){authBusy=b;$('loginButton').disabled=b;$('loginButton').textContent=b?'در حال ورود...':'ورود به چت ←'}
+    async function enter(user,changeAfter=false){
+      const {data:profiles,error}=await db.from('chat_users').select('id,username');
+      if(error)throw error;
+      const me=profiles?.find(p=>p.id===user.id&&Object.hasOwn(ACCOUNTS,p.username));
+      const peer=profiles?.find(p=>p.id!==user.id&&Object.hasOwn(ACCOUNTS,p.username));
+      if(!me||!peer||profiles.length!==2){throw new Error('Setup: missing two authorized profiles')}
+      if(state)clearState();
+      const s={me,peer,messages:[],target:100,more:false,sending:false,synced:false,live:false,peerOnline:false,peerTyping:false,loading:false,queued:false,forceBottom:true,preserve:false,readPending:new Set(),readRetryAt:0,lastTyping:0};
+      state=s;
+      $('loginView').hidden=true;$('chatView').hidden=false;
+      $('myName').textContent=me.username;avatar($('myAvatar'),me.username);
+      document.querySelectorAll('.peerName').forEach(e=>e.textContent=peer.username);
+      document.querySelectorAll('.peerAvatar').forEach(e=>avatar(e,peer.username));
+      $('empty').hidden=false;$('emptyTitle').textContent='در حال دریافت تاریخچه...';$('emptyText').textContent='';
+      setConnection(s);
+      await refresh(s);
+      if(state!==s)return;
+      connectRealtime(s);
+      s.poll=setInterval(()=>{if(state===s&&!document.hidden&&navigator.onLine!==false)refresh(s)},10000);
+      if(changeAfter)openPassword();
+      else $('messageInput').focus({preventScroll:true});
+    }
+    $('togglePassword').onclick=()=>{const i=$('loginPassword');i.type=i.type==='password'?'text':'password';$('togglePassword').textContent=i.type==='text'?'پنهان':'نمایش';$('togglePassword').setAttribute('aria-label',i.type==='text'?'پنهان کردن رمز عبور':'نمایش رمز عبور')};
+    $('loginForm').addEventListener('submit',async e=>{
+      e.preventDefault();if(authBusy||!db)return;
+      const name=$('username').value, password=$('loginPassword').value,change=$('changeOnLogin').checked;
+      if(!Object.hasOwn(ACCOUNTS,name))return;
+      setBusy(true);$('loginError').textContent='';
+      try{
+        const {data,error}=await db.auth.signInWithPassword({email:ACCOUNTS[name],password});
+        if(error)throw error;
+        await enter(data.user,change);
+        $('loginPassword').value='';$('loginPassword').type='password';$('togglePassword').textContent='نمایش';$('togglePassword').setAttribute('aria-label','نمایش رمز عبور');$('changeOnLogin').checked=false;
+      }catch(error){
+        if(state)clearState();
+        await db.auth.signOut({scope:'local'}).catch(()=>{});
+        $('loginError').textContent=String(error?.message).startsWith('Setup:')?'دو حساب در جدول chat_users پیدا نشدند. SQL و نام‌ها را بررسی کن.':errText(error);
+      }finally{setBusy(false)}
+    });
+    function nearBottom(){const h=$('history');return h.scrollHeight-h.clientHeight-h.scrollTop<85}
+    function scrollBottom(){const h=$('history');h.scrollTop=h.scrollHeight;$('jumpButton').hidden=true}
+    $('jumpButton').onclick=scrollBottom;
+    $('history').addEventListener('scroll',()=>{if(state){$('jumpButton').hidden=nearBottom();scheduleRead(state)}},{passive:true});
+    function render(s){
+      if(state!==s)return;
+      const history=$('history'),root=$('messageList');
+      const sticky=s.forceBottom||(!s.preserve&&nearBottom());
+      let anchor=null;
+      if(!sticky){const top=history.getBoundingClientRect().top;for(const row of root.children){if(row.dataset.id&&row.getBoundingClientRect().bottom>=top){anchor={id:row.dataset.id,offset:row.getBoundingClientRect().top-top};break}}}
+      root.replaceChildren();$('olderButton').hidden=!s.more;$('olderButton').disabled=false;
+      $('empty').hidden=s.messages.length>0;
+      if(!s.messages.length){$('emptyTitle').textContent='گفت‌وگوی شما از اینجا شروع می‌شه';$('emptyText').textContent='اولین پیام رو بفرست.'}
+      let day='',frag=document.createDocumentFragment();
+      for(const m of s.messages){
+        const time=new Date(m.created_at), label=dateFormat.format(time);if(label!==day){day=label;const div=document.createElement('div');div.className='date-divider';div.textContent=day;frag.append(div)}
+        const mine=m.sender_id===s.me.id,row=document.createElement('article');row.className='message-row '+(mine?'mine':'theirs');row.dataset.id=String(m.id);row.setAttribute('aria-label',(mine?s.me.username:s.peer.username)+' '+timeFormat.format(time));
+        if(!mine){const icon=document.createElement('div');icon.className='mini-avatar';icon.textContent=s.peer.username==='Ark1'?'A1':'A2';icon.setAttribute('aria-hidden','true');row.append(icon)}
+        const bubble=document.createElement('div');bubble.className='bubble';
+        const body=document.createElement('div');body.className='bodytext';body.dir='auto';body.textContent=m.content;
+        const meta=document.createElement('div');meta.className='message-meta';const clock=document.createElement('time');clock.dateTime=m.created_at;clock.textContent=timeFormat.format(time);meta.append(clock);
+        if(mine){const ticks=document.createElement('span');ticks.className='ticks'+(m.read_at?' read':'');ticks.textContent=m.read_at?'✓✓':'✓';ticks.title=m.read_at?'خوانده شده':'در دیتابیس ذخیره شده';ticks.setAttribute('aria-label',ticks.title);meta.append(ticks)}
+        bubble.append(body,meta);row.append(bubble);
+        if(mine){const del=document.createElement('button');del.type='button';del.className='delete';del.textContent='×';del.title='حذف پیام';del.setAttribute('aria-label','حذف پیام');del.addEventListener('click',()=>deleteMessage(s,m.id));row.append(del)}
+        frag.append(row);
+      }
+      root.append(frag);
+      if(sticky)scrollBottom();else if(anchor){const row=[...root.children].find(el=>el.dataset.id===anchor.id);if(row)history.scrollTop+=row.getBoundingClientRect().top-history.getBoundingClientRect().top-anchor.offset}
+      s.forceBottom=false;s.preserve=false;$('jumpButton').hidden=nearBottom();scheduleRead(s);
+    }
+    // Fetch the currently loaded window in bounded, keyset-paginated pages.
+    // Realtime is an invalidation signal; the database is the source of truth.
+    async function refresh(s){
+      if(state!==s)return;
+      if(s.loading){s.queued=true;return}
+      s.loading=true;
+      try{
+        const rows=[];let cursor=null,extra=false;
+        while(rows.length<=s.target){
+          const n=Math.min(100,s.target+1-rows.length);
+          if(n<=0)break;
+          let query=db.from('messages').select('id,sender_id,content,created_at,read_at').order('id',{ascending:false}).limit(n);
+          if(cursor!==null)query=query.lt('id',cursor);
+          const {data,error}=await query;if(error)throw error;
+          if(state!==s)return;
+          rows.push(...data);if(data.length<n)break;cursor=data[data.length-1].id;
+        }
+        extra=rows.length>s.target;
+        if(extra)rows.pop();
+        const next=rows.reverse();
+        const changed=JSON.stringify(next)!==JSON.stringify(s.messages)||!s.synced||s.more!==extra||s.forceBottom;
+        s.messages=next;s.more=extra;s.synced=true;
+        if(changed)render(s);else{$('olderButton').disabled=false;s.preserve=false}
+        setConnection(s);scheduleRead(s);
+      }catch(error){
+        if(state!==s)return;
+        s.synced=false;setConnection(s);$('olderButton').disabled=false;
+        if(!s.messages.length){$('empty').hidden=false;$('emptyTitle').textContent='تاریخچه دریافت نشد';$('emptyText').textContent=errText(error)}
+      }finally{if(state===s){s.loading=false;if(s.queued){s.queued=false;scheduleRefresh(s,100)}}}
+    }
+    function scheduleRefresh(s,delay=180){if(state!==s)return;clearTimeout(s.refreshTimer);s.refreshTimer=setTimeout(()=>refresh(s),delay)}
+    $('olderButton').onclick=()=>{const s=state;if(!s||s.loading)return;s.target+=100;s.preserve=true;$('olderButton').disabled=true;refresh(s)};
+    async function connectRealtime(s){
+      if(state!==s)return;
+      try{
+        const channel=db.channel('arkavest-room-v1',{config:{private:true,presence:{key:s.me.id},broadcast:{self:false}}});
+        s.channel=channel;
+        channel.on('postgres_changes',{event:'*',schema:'public',table:'messages'},()=>scheduleRefresh(s));
+        channel.on('presence',{event:'sync'},()=>{
+          if(state!==s)return;
+          s.peerOnline=Boolean(channel.presenceState()[s.peer.id]?.length);
+          if(!s.peerOnline)s.peerTyping=false;setPeerStatus(s);
+        });
+        channel.on('broadcast',{event:'typing'},({payload})=>{
+          if(state!==s||payload?.user_id!==s.peer.id)return;
+          clearTimeout(s.peerTypingTimer);s.peerTyping=payload.active===true;setPeerStatus(s);
+          if(s.peerTyping)s.peerTypingTimer=setTimeout(()=>{s.peerTyping=false;setPeerStatus(s)},3500);
+        });
+        channel.subscribe(async status=>{
+          if(state!==s)return;
+          s.live=status==='SUBSCRIBED';
+          if(!s.live){s.peerOnline=false;s.peerTyping=false}
+          setConnection(s);
+          if(s.live){scheduleRefresh(s,0);try{await channel.track({user_id:s.me.id})}catch(_){}}
+        });
+      }catch(_){s.live=false;setConnection(s)}
+    }
+    function broadcastTyping(s, active){if(s?.live&&s.channel&&state===s){s.channel.send({type:'broadcast',event:'typing',payload:{user_id:s.me.id,active}}).catch(()=>{})}}
+    function composerChanged(){
+      const i=$('messageInput');i.style.height='auto';i.style.height=Math.min(i.scrollHeight,120)+'px';
+      $('count').textContent=numberFormat.format(i.value.length)+' / ۵۰۰۰';
+      if(!state)return;const s=state;setConnection(s);
+      clearTimeout(s.typingTimer);
+      if(i.value.trim()){
+        if(Date.now()-s.lastTyping>850){s.lastTyping=Date.now();broadcastTyping(s,true)}
+        s.typingTimer=setTimeout(()=>{s.lastTyping=0;broadcastTyping(s,false)},1800);
+      }else{s.lastTyping=0;broadcastTyping(s,false)}
+    }
+    $('messageInput').addEventListener('input',composerChanged);
+    $('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!$('sendButton').disabled)$('sendForm').requestSubmit()}});
+    $('sendForm').addEventListener('submit',async e=>{
+      e.preventDefault();const s=state,input=$('messageInput'),original=input.value,content=original.trim();if(!s||s.sending||!s.synced||!content||content.length>5000)return;
+      s.sending=true;setConnection(s);clearTimeout(s.typingTimer);s.lastTyping=0;broadcastTyping(s,false);
+      try{
+        const {error}=await db.from('messages').insert({sender_id:s.me.id,content});if(error)throw error;if(state!==s)return;
+        if(input.value===original)input.value='';s.forceBottom=true;await refresh(s);input.focus({preventScroll:true});
+      }catch(error){if(state===s){toast('ارسال تأیید نشد؛ قبل از ارسال دوباره، تاریخچه را بررسی کن. '+errText(error));scheduleRefresh(s)}}
+      finally{if(state===s){s.sending=false;composerChanged()}}
+    });
+    async function deleteMessage(s,id){
+      if(state!==s||!confirm('این پیام برای هر دو نفر از چت حذف شود؟'))return;
+      try{const {error}=await db.from('messages').delete().eq('id',id).eq('sender_id',s.me.id);if(error)throw error;if(state===s)await refresh(s)}
+      catch(error){if(state===s)toast(errText(error))}
+    }
+    function scheduleRead(s){
+      if(state!==s||document.hidden||!s.synced||Date.now()<s.readRetryAt)return;
+      clearTimeout(s.readTimer);s.readTimer=setTimeout(()=>markVisible(s),250);
+    }
+    async function markVisible(s){
+      if(state!==s||document.hidden||!s.synced||$('passwordDialog').open)return;
+      const rect=$('history').getBoundingClientRect();
+      const visible=new Set([...$('messageList').querySelectorAll('[data-id]')].filter(el=>{const a=el.getBoundingClientRect();return a.bottom>rect.top&&a.top<rect.bottom}).map(el=>el.dataset.id));
+      const ids=s.messages.filter(m=>m.sender_id===s.peer.id&&!m.read_at&&!s.readPending.has(m.id)&&visible.has(String(m.id))).map(m=>m.id).slice(0,100);
+      if(!ids.length)return;ids.forEach(id=>s.readPending.add(id));
+      try{const {error}=await db.from('messages').update({read_at:new Date().toISOString()}).in('id',ids).eq('sender_id',s.peer.id).is('read_at',null);if(error)throw error;if(state===s)scheduleRefresh(s)}
+      catch(_){s.readRetryAt=Date.now()+15000}
+      finally{ids.forEach(id=>s.readPending.delete(id))}
+    }
+    function openPassword(){
+      if(!state)return;$('changeForm').reset();$('changeError').textContent='';if(!$('passwordDialog').open)$('passwordDialog').showModal();
+    }
+    document.querySelectorAll('.changePassword').forEach(b=>b.addEventListener('click',openPassword));
+    $('cancelPassword').onclick=()=>{if(!$('savePassword').disabled)$('passwordDialog').close()};
+    $('passwordDialog').addEventListener('cancel',e=>{if($('savePassword').disabled)e.preventDefault()});
+    $('passwordDialog').addEventListener('close',()=>{if(state)scheduleRead(state);$('changeForm').reset()});
+    $('changeForm').addEventListener('submit',async e=>{
+      e.preventDefault();const s=state;if(!s||$('savePassword').disabled)return;
+      const old=$('oldPassword').value,next=$('newPassword').value,confirmPass=$('confirmPassword').value;
+      $('changeError').textContent='';
+      if(next.length<12||next===old||/^[0-9]+$/.test(next)){$('changeError').textContent='یک رمز جدید، متفاوت و حداقل ۱۲ کاراکتری انتخاب کن؛ فقط عدد نباشد.';return}
+      if(next!==confirmPass){$('changeError').textContent='تکرار رمز جدید برابر نیست.';return}
+      $('savePassword').disabled=true;$('cancelPassword').disabled=true;
+      try{
+        // Re-authenticate the currently signed-in account, then update on the server.
+        const {data,error}=await db.auth.signInWithPassword({email:ACCOUNTS[s.me.username],password:old});
+        if(error)throw error;
+        if(data.user?.id!==s.me.id||state!==s)throw new Error('Invalid session');
+        const result=await db.auth.updateUser({password:next});if(result.error)throw result.error;
+        if(state!==s)return;
+        $('passwordDialog').close();toast('رمز عبور با موفقیت تغییر کرد.');
+      }catch(error){if(state===s)$('changeError').textContent=errText(error)}
+      finally{$('savePassword').disabled=false;$('cancelPassword').disabled=false}
+    });
+    document.querySelectorAll('.logoutButton').forEach(b=>b.addEventListener('click',async()=>{
+      if(!state)return;
+      if(!confirm('از حساب خارج می‌شی؟'))return;
+      const s=state;broadcastTyping(s,false);
+      const {error}=await db.auth.signOut({scope:'local'});
+      if(error){toast(errText(error));return}
+      clearState();
+    }));
+    window.addEventListener('online',()=>{if(state){setConnection(state);refresh(state)}});
+    window.addEventListener('offline',()=>{if(state){state.peerOnline=false;state.peerTyping=false;state.live=false;setConnection(state)}});
+    document.addEventListener('visibilitychange',()=>{if(state&&!document.hidden){refresh(state);scheduleRead(state)}});
+    async function start(){
+      setBusy(true);
+      if(!window.supabase?.createClient){$('loginError').textContent='کتابخانه Supabase بارگذاری نشد. اینترنت را بررسی و صفحه را دوباره باز کن.';return}
+      db=window.supabase.createClient(PROJECT_URL,PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'arkavest-real-auth-v1'}});
+      db.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){const signedOutState=state;setTimeout(()=>{if(signedOutState&&state===signedOutState)clearState()},0)}});
+      try{
+        const {data:{session},error}=await db.auth.getSession();if(error)throw error;
+        if(session)await enter(session.user);
+      }catch(error){if(state)clearState();await db.auth.signOut({scope:'local'}).catch(()=>{});$('loginError').textContent=String(error?.message).startsWith('Setup:')?'دو حساب مجاز در جدول chat_users پیدا نشدند.':errText(error)}
+      finally{setBusy(false)}
+    }
+    start();
+  </script>
+</body>
+</html>
